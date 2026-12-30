@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Périhélie, grand écran</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/ecran.css">
+</head>
+<body>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<header id="haut" hidden><div><p id="lieu"></p><h1 id="titre"></h1></div><div class="chrono" id="chrono" role="timer"></div></header>
+<main id="scene"></main>
+<footer id="mira" hidden><b>MIRA</b><p id="parole" aria-live="polite"></p></footer>
+<div id="reglages"><button data-p="son"></button><button data-p="voix"></button><button id="plein">Plein écran</button></div>
+<div id="voile" hidden><div class="titre">Pause</div><p>Le temps est arrêté. Reprenez depuis un téléphone.</p></div>
+<div id="msg" role="alert" hidden></div>
+<script type="module" src="/ecran.js"></script>
+</body>
+</html>

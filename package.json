@@ -1,0 +1,12 @@
+{
+  "name": "perihelie",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 0.0.0.0",
+    "deploy": "wrangler deploy",
+    "test": "node test/enigmes.js"
+  },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "perihelie",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./public" },
+  "durable_objects": { "bindings": [{ "name": "SALLE", "class_name": "Salle" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Salle"] }]
+}

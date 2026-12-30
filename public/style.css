@@ -1,0 +1,21 @@
+@font-face { font-family: Titre; src: url(/polices/big-shoulders-display-latin-900-normal.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: Titre; src: url(/polices/big-shoulders-display-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Texte; src: url(/polices/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Texte; src: url(/polices/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root { --email: #dfe7de; --email2: #c6d3c9; --encre: #0d3038; --petrole: #14505a; --nuit: #1c0f22; --soleil: #ffc648; --alerte: #cf3f1f; --rouge: #cf3f1f; --blanche: #ffffff; --bleue: #2766a8; }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; } h1, h2, h3, p, ul, ol { margin: 0; } ul, ol { padding: 0; list-style: none; }
+body { background: var(--nuit); color: var(--email); font: 17px/1.4 Texte, "Trebuchet MS", system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+h1, h2, .chrono, .titre { font-family: Titre, Impact, sans-serif; font-weight: 900; line-height: .92; text-wrap: balance; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: var(--encre); border-radius: 6px; }
+button { min-height: 48px; padding: 8px 16px; border: 2px solid var(--encre); background: var(--email); font-weight: 700; cursor: pointer; touch-action: manipulation; }
+button:active { transform: translateY(2px); } button:disabled { opacity: .45; cursor: default; }
+button.fort { background: var(--soleil); } button.discret { background: transparent; color: inherit; border-color: currentColor; }
+input, select, textarea { min-height: 48px; padding: 8px 10px; border: 2px solid var(--encre); background: #fff; width: 100%; }
+:focus-visible { outline: 3px solid var(--soleil); outline-offset: 2px; }
+.plaque { background: var(--email); color: var(--encre); border-radius: 10px; padding: 14px; }
+#ciel { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; }
+#msg { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 92vw; background: var(--soleil); color: var(--encre); font-weight: 700; padding: 12px 18px; border-radius: 6px; z-index: 50; }
+.secoue { animation: secoue .4s; } @keyframes secoue { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+@media (prefers-reduced-motion: reduce) { .secoue { animation: none; } }

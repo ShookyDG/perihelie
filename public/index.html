@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Périhélie, escape game à deux</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+main { min-height: 100vh; max-width: 620px; padding: 6vh 22px; margin-left: clamp(0px, 7vw, 130px); display: grid; gap: 20px; align-content: center; }
+h1 { font-size: clamp(76px, 13vw, 190px); color: var(--soleil); margin-left: -.03em; } p.intro { font-size: 1.2em; max-width: 32em; }
+form { display: flex; gap: 8px; margin-top: 8px; } #code { text-transform: uppercase; letter-spacing: .25em; font-weight: 700; } .plaque { display: grid; gap: 10px; }
+</style>
+</head>
+<body>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<main>
+  <h1>Périhélie</h1>
+  <p class="intro">Votre station tombe vers une étoile. Vous êtes deux, enfermés dans deux compartiments, et il vous reste soixante minutes.</p>
+  <div class="plaque"><p>Il faut une télé ou un ordinateur, deux téléphones avec le son, du papier et un crayon.</p><button class="fort" id="creer">Ouvrir la partie sur cet écran</button></div>
+  <div class="plaque"><label for="code"><b>Rejoindre avec un téléphone</b></label><form id="f"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" required pattern="[A-Za-z]{4}"><button>Rejoindre</button></form><p id="err" role="alert"></p></div>
+</main>
+<script type="module">
+import { $ } from '/commun.js';
+import { creerSoleil } from '/soleil.js';
+creerSoleil($('#ciel'))(.42);
+$('#creer').onclick = async () => {
+  $('#creer').disabled = true;
+  try { const r = await fetch('/api/partie', { method: 'POST' }); if (!r.ok) throw 0; location.href = '/ecran?c=' + (await r.json()).code; }
+  catch { $('#err').textContent = "La partie n'a pas pu être créée. Réessaie dans un instant."; $('#creer').disabled = false; }
+};
+$('#f').onsubmit = e => { e.preventDefault(); location.href = '/jouer?c=' + $('#code').value.toUpperCase(); };
+</script>
+</body>
+</html>
